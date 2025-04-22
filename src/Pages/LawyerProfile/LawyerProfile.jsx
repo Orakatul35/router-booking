@@ -79,6 +79,7 @@ const LawyerProfile = () => {
           ⚠️ Due to high patient volume, we are currently accepting appointments for today only. 
           We appreciate your understanding and cooperation.
         </div>
+        
         <button className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition">
           Book Appointment Now
         </button>
