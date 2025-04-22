@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const Books = () => {
     return (
@@ -9,6 +10,9 @@ const Books = () => {
         Our platform connects you with verified, experienced Lawyers across
         various specialties — all at your convenience. 
       </p>
+      <Link to={`/`}>
+      <button className='btn btn-primary'>Book An Appointment</button>
+      </Link>
           </div>
         </div>
     );
