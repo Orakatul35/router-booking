@@ -10,7 +10,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Monday", "Wednesday", "Friday"],
-    "fess" : 5000,
+    "fees" : 5000,
     "profile_url": "https://lawconnect.com/profiles/rifat-karim",
     "image": "https://i.postimg.cc/cLJ5h9jD/lawer1.jpg"
   },
@@ -25,7 +25,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Tuesday", "Thursday"],
-    "fess" : 3500,
+    "fees" : 3500,
     "profile_url": "https://lawconnect.com/profiles/nasrin-jahan",
     "image": "https://i.postimg.cc/mgtytttD/lawer2.jpg"
   },
@@ -40,6 +40,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Monday", "Thursday"],
+    "fees" : 3500,
     "profile_url": "https://lawconnect.com/profiles/tanvir-alam",
     "image": "https://randomuser.me/api/portraits/men/32.jpg"
   },
@@ -54,7 +55,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Monday", "Wednesday", "Friday"],
-    "fess" : 5000,
+    "fees" : 5000,
     "profile_url": "https://lawconnect.com/profiles/sumaiya-rahman",
     "image": "https://randomuser.me/api/portraits/women/21.jpg"
   },
@@ -69,7 +70,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Tuesday", "Thursday"],
-    "fess" : 5500,
+    "fees" : 5500,
     "profile_url": "https://lawconnect.com/profiles/mahmud-hossain",
     "image": "https://randomuser.me/api/portraits/men/44.jpg"
   },
@@ -84,7 +85,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Wednesday", "Friday"],
-    "fess" : 6000,
+    "fees" : 6000,
     "profile_url": "https://lawconnect.com/profiles/farzana-akter",
     "image": "https://randomuser.me/api/portraits/women/35.jpg"
   },
@@ -99,7 +100,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Monday", "Tuesday", "Thursday"],
-    "fess" : 4000,
+    "fees" : 4000,
     "profile_url": "https://lawconnect.com/profiles/arif-chowdhury",
     "image": "https://randomuser.me/api/portraits/men/56.jpg"
   },
@@ -114,7 +115,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Tuesday", "Thursday"],
-    "fess" : 5000,
+    "fees" : 5000,
     "profile_url": "https://lawconnect.com/profiles/lamia-noor",
     "image": "https://randomuser.me/api/portraits/women/28.jpg"
   },
@@ -129,7 +130,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Monday", "Wednesday", "Friday"],
-    "fess" : 4000,
+    "fees" : 4000,
     "profile_url": "https://lawconnect.com/profiles/shahriar-hasan",
     "image": "https://randomuser.me/api/portraits/men/60.jpg"
   },
@@ -144,7 +145,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Monday", "Thursday"],
-    "fess" : 2500,
+    "fees" : 2500,
     "profile_url": "https://lawconnect.com/profiles/meherun-nesa",
     "image": "https://randomuser.me/api/portraits/women/31.jpg"
   },
@@ -159,7 +160,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Tuesday", "Friday"],
-    "fess" : 6000,
+    "fees" : 6000,
     "profile_url": "https://lawconnect.com/profiles/jubair-rahman",
     "image": "https://randomuser.me/api/portraits/men/75.jpg"
   },
@@ -174,7 +175,7 @@
       "type": "Professional License"
     },
     "availableDays": ["Wednesday", "Friday"],
-    "fess" : 5000,
+    "fees" : 5000,
     "profile_url": "https://lawconnect.com/profiles/sadia-mahmood",
     "image": "https://randomuser.me/api/portraits/women/45.jpg"
   }

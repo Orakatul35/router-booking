@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const LawyerProfile = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [lawyer, setLawyer] = useState(null);
 
   useEffect(() => {
@@ -14,17 +16,35 @@ const LawyerProfile = () => {
       });
   }, [id]);
 
+  const handleBooking = () => {
+    toast.success("Appointment booked successfully!");
+  
+    // Retrieve existing bookings from localStorage (if any)
+    const existingBookings = JSON.parse(localStorage.getItem("bookings")) || [];
+  
+    // Add the new booking to the array
+    existingBookings.push(lawyer);
+  
+    // Save the updated array of bookings back to localStorage
+    localStorage.setItem("bookings", JSON.stringify(existingBookings));
+  
+    navigate("/myBooking");
+  };
+  
   if (!lawyer)
-    return <div className="text-center mt-10 text-xl font-semibold">Loading...</div>;
+    return (
+      <div className="text-center mt-10 text-xl font-semibold">Loading...</div>
+    );
 
   return (
     <div className="py-12 px-6 md:px-10 max-w-5xl mx-auto">
-
       {/* Profile Intro Section */}
       <div className="bg-gray-100 rounded-2xl p-6 text-center shadow-sm border my-4">
-        <h1 className="text-2xl font-semibold text-gray-800 mb-2">Lawyer’s Profile Details</h1>
+        <h1 className="text-2xl font-semibold text-gray-800 mb-2">
+          Lawyer’s Profile Details
+        </h1>
         <p className="text-sm text-gray-500 max-w-2xl mx-auto">
-          Lorem ipsum dolor sit amet consectetur. Sit enim blandit orci tortor amet ut. 
+          Lorem ipsum dolor sit amet consectetur. Sit enim blandit orci tortor amet ut.
           Suscipit sed est fermentum magna. Quis vitae tempus facilisis turpis imperdiet mattis donec dignissim volutpat.
         </p>
       </div>
@@ -40,7 +60,9 @@ const LawyerProfile = () => {
           <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
             {lawyer.experience}
           </span>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-800">{lawyer.name}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-800">
+            {lawyer.name}
+          </h1>
           <p className="text-xl text-gray-500">{lawyer.title}</p>
           <p className="text-sm text-gray-700">
             <span className="mr-1">ⓘ</span>
@@ -61,7 +83,7 @@ const LawyerProfile = () => {
           </div>
 
           <p className="mt-2 text-base font-semibold">
-            Consultation Fees: <span className="text-green-600">Taka {lawyer.fess}</span>
+            Consultation Fees: <span className="text-green-600">Taka {lawyer.fees}</span>
           </p>
         </div>
       </div>
@@ -76,14 +98,15 @@ const LawyerProfile = () => {
           </span>
         </div>
         <div className="text-sm bg-orange-50 text-orange-700 border border-orange-200 px-4 py-2 rounded-md">
-          ⚠️ Due to high patient volume, we are currently accepting appointments for today only. 
+          ⚠️ Due to high patient volume, we are currently accepting appointments for today only.
           We appreciate your understanding and cooperation.
         </div>
-        <Link to={`/myBooking`}>
-        <button className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition">
-          Book Appointment Now
+        <button 
+          onClick={handleBooking}
+          className="mt-4 bg-blue-600 text-white px-4 py-2 rounded"
+        >
+          Book Appointment
         </button>
-        </Link>
       </div>
     </div>
   );
