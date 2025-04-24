@@ -42,7 +42,7 @@
     "availableDays": ["Monday", "Thursday"],
     "fees" : 3500,
     "profile_url": "https://lawconnect.com/profiles/tanvir-alam",
-    "image": "https://randomuser.me/api/portraits/men/32.jpg"
+    "image": "https://i.postimg.cc/pTjTRVgY/lawer3.jpg"
   },
   {
     "id": "4",
@@ -57,7 +57,7 @@
     "availableDays": ["Monday", "Wednesday", "Friday"],
     "fees" : 5000,
     "profile_url": "https://lawconnect.com/profiles/sumaiya-rahman",
-    "image": "https://randomuser.me/api/portraits/women/21.jpg"
+    "image": "https://i.postimg.cc/y85sx4hf/lawer4.jpg"
   },
   {
     "id": "5",
@@ -72,7 +72,7 @@
     "availableDays": ["Tuesday", "Thursday"],
     "fees" : 5500,
     "profile_url": "https://lawconnect.com/profiles/mahmud-hossain",
-    "image": "https://randomuser.me/api/portraits/men/44.jpg"
+    "image": "https://i.postimg.cc/3JVcDK6D/lawer5.jpg"
   },
   {
     "id": "6",
@@ -87,7 +87,7 @@
     "availableDays": ["Wednesday", "Friday"],
     "fees" : 6000,
     "profile_url": "https://lawconnect.com/profiles/farzana-akter",
-    "image": "https://randomuser.me/api/portraits/women/35.jpg"
+    "image": "https://i.postimg.cc/wM0WptKj/SMA-367x367.jpg"
   },
   {
     "id": "7",
@@ -102,7 +102,7 @@
     "availableDays": ["Monday", "Tuesday", "Thursday"],
     "fees" : 4000,
     "profile_url": "https://lawconnect.com/profiles/arif-chowdhury",
-    "image": "https://randomuser.me/api/portraits/men/56.jpg"
+    "image": "https://i.postimg.cc/CKskt3pF/Akramul750-300x300.jpg"
   },
   {
     "id": "8",
@@ -117,7 +117,7 @@
     "availableDays": ["Tuesday", "Thursday"],
     "fees" : 5000,
     "profile_url": "https://lawconnect.com/profiles/lamia-noor",
-    "image": "https://randomuser.me/api/portraits/women/28.jpg"
+    "image": "https://i.postimg.cc/SxpdJFqh/Ms-Syeda-Anika-Tabassumr.jpg"
   },
   {
     "id": "9",
@@ -132,7 +132,7 @@
     "availableDays": ["Monday", "Wednesday", "Friday"],
     "fees" : 4000,
     "profile_url": "https://lawconnect.com/profiles/shahriar-hasan",
-    "image": "https://randomuser.me/api/portraits/men/60.jpg"
+    "image": "https://i.postimg.cc/05T89qfc/download.jpg"
   },
   {
     "id": "10",
@@ -147,7 +147,7 @@
     "availableDays": ["Monday", "Thursday"],
     "fees" : 2500,
     "profile_url": "https://lawconnect.com/profiles/meherun-nesa",
-    "image": "https://randomuser.me/api/portraits/women/31.jpg"
+    "image": "https://i.postimg.cc/gJhTD1Z2/images.jpg"
   },
   {
     "id": "11",
@@ -162,7 +162,7 @@
     "availableDays": ["Tuesday", "Friday"],
     "fees" : 6000,
     "profile_url": "https://lawconnect.com/profiles/jubair-rahman",
-    "image": "https://randomuser.me/api/portraits/men/75.jpg"
+    "image": "https://i.postimg.cc/2yz7ZtdJ/download-1.jpg"
   },
   {
     "id": "12",
@@ -177,6 +177,6 @@
     "availableDays": ["Wednesday", "Friday"],
     "fees" : 5000,
     "profile_url": "https://lawconnect.com/profiles/sadia-mahmood",
-    "image": "https://randomuser.me/api/portraits/women/45.jpg"
+    "image": "https://i.postimg.cc/vZp7zTL5/download-2.jpg"
   }
 ]

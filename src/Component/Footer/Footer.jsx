@@ -15,15 +15,13 @@ const Footer = () => {
           <h1 className="text-2xl font-bold">Law.BD</h1>
         </div>
 
-        {/* Nav Links */}
+
         <ul className="flex justify-center gap-6 text-sm mb-4">
           <li className="hover:underline cursor-pointer">Home</li>
           <li className="hover:underline cursor-pointer">My-Bookings</li>
           <li className="hover:underline cursor-pointer">Blogs</li>
           <li className="hover:underline cursor-pointer">Contact Us</li>
         </ul>
-
-        {/* Dashed Line */}
         <hr className="border-t border-dashed border-gray-700 mb-4 w-full" />
 
         {/* Social Icons with Links */}
