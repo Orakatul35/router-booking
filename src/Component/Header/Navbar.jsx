@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import logo from '../../assets/logo.png';
 import { Link } from 'react-router'; // keeping your import
+import Blogs from '../../Pages/Blog/Blog';
 
 const Navbar = () => {
   const [active, setActive] = useState('Home');
@@ -44,6 +45,7 @@ const Navbar = () => {
         </li>
         <li>
           <Link
+           to="/Blogs"
             onClick={() => setActive('Blogs')}
             className={`cursor-pointer relative pb-1 ${
               active === 'Blogs' ? 'text-black font-semibold' : ''

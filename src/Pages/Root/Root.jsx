@@ -1,13 +1,13 @@
 import React from 'react';
 import Navbar from '../../Component/Header/Navbar';
-import { Outlet } from 'react-router';
 import Footer from '../../Component/Footer/Footer';
+import { Outlet } from 'react-router-dom'; 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const Root = () => {
   return (
-    <div className='max-w-6xl mx-auto'>
+    <div className="max-w-6xl mx-auto px-4"> 
       <Navbar />
       <Outlet />
       <Footer />

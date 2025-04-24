@@ -8,6 +8,7 @@ import ErrorPage from '../Pages/ErrorPage/ErrorPage';
 import Home from '../Pages/Home/Home';
 import Books from '../Pages/Books/Books';
 import LawyerProfile from '../Pages/LawyerProfile/LawyerProfile';
+import Blogs from '../Pages/Blog/Blog';
 export const router = createBrowserRouter([
     {
       path: "/",
@@ -27,6 +28,10 @@ export const router = createBrowserRouter([
           path:'/lawyerProfile/:id',
           Component: LawyerProfile
        },
+       {
+        path:'/Blogs',
+        Component: Blogs
+     },
       ]
     },
   ]);

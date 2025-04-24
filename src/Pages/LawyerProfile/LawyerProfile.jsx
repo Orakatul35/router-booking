@@ -23,26 +23,22 @@ const LawyerProfile = () => {
   const handleBooking = (lawyer) => {
     if (!lawyer) return;
 
-    const current = JSON.parse(localStorage.getItem("bookings")) || [];
-    const alreadyBooked = current.some((b) => b.name === lawyer.name);
+    const currentBookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    // Check if already booked
+    const alreadyBooked = currentBookings.some((b) => b.name === lawyer.name);
 
     if (alreadyBooked) {
-      toast.warn("Already booked!", { toastId: "already-booked" });
+      toast.error(`You've already booked an appointment with ${lawyer.name} today.`);
       return;
     }
+    const updatedBookings = [...currentBookings, lawyer];
+    localStorage.setItem("bookings", JSON.stringify(updatedBookings));
+    toast.success(`Appointment booked with ${lawyer.name} successfully!`);
 
-    localStorage.setItem("bookings", JSON.stringify([...current, lawyer]));
-
-    const toastId = "booking-success-toast"; // Unique toast ID for success notification
-    toast.success("Appointment booked successfully!", {
-      toastId,
-      onClose: () => {
-        // Delay the navigation slightly after the toast closes
-        setTimeout(() => {
-          navigate("/myBooking");
-        }, 500); 
-      },
-    });
+    setTimeout(() => {
+      navigate("/myBooking");
+    }, 200); 
   };
 
   if (!lawyer)
@@ -58,8 +54,9 @@ const LawyerProfile = () => {
           Lawyer’s Profile Details
         </h1>
         <p className="text-sm text-gray-500 max-w-2xl mx-auto">
-          Lorem ipsum dolor sit amet consectetur. Sit enim blandit orci tortor amet ut.
-          Suscipit sed est fermentum magna. Quis vitae tempus facilisis turpis imperdiet mattis donec dignissim volutpat.
+          Lorem ipsum dolor sit amet consectetur. Sit enim blandit orci tortor
+          amet ut. Suscipit sed est fermentum magna. Quis vitae tempus
+          facilisis turpis imperdiet mattis donec dignissim volutpat.
         </p>
       </div>
 
@@ -85,7 +82,9 @@ const LawyerProfile = () => {
 
           {/* Availability Days */}
           <div className="flex flex-wrap items-center gap-2 mt-2">
-            <span className="text-gray-600 text-sm font-medium">Availability:</span>
+            <span className="text-gray-600 text-sm font-medium">
+              Availability:
+            </span>
             {lawyer.availableDays.map((day, idx) => (
               <span
                 key={idx}
@@ -97,14 +96,17 @@ const LawyerProfile = () => {
           </div>
 
           <p className="mt-2 text-base font-semibold">
-            Consultation Fees: <span className="text-green-600">Taka {lawyer.fees}</span>
+            Consultation Fees:{" "}
+            <span className="text-green-600">Taka {lawyer.fees}</span>
           </p>
         </div>
       </div>
 
       {/* Appointment Section */}
       <div className="bg-white shadow-md border border-gray-200 rounded-2xl p-6 space-y-4 my-4">
-        <h3 className="text-lg font-semibold text-gray-800">Book an Appointment</h3>
+        <h3 className="text-lg font-semibold text-gray-800">
+          Book an Appointment
+        </h3>
         <div className="flex items-center justify-between text-sm">
           <p className="text-gray-600 font-medium">Availability</p>
           <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full">
@@ -112,12 +114,12 @@ const LawyerProfile = () => {
           </span>
         </div>
         <div className="text-sm bg-orange-50 text-orange-700 border border-orange-200 px-4 py-2 rounded-md">
-          ⚠️ Due to high patient volume, we are currently accepting appointments for today only.
-          We appreciate your understanding and cooperation.
+          ⚠️ Due to high patient volume, we are currently accepting appointments
+          for today only. We appreciate your understanding and cooperation.
         </div>
         <button
-          onClick={() => handleBooking(lawyer)} // Pass the lawyer object
-          className="mt-4 bg-blue-600 text-white px-4 py-2 rounded"
+          onClick={() => handleBooking(lawyer)}
+          className="mt-4 bg-blue-600 hover:bg-blue-700 transition text-white px-4 py-2 rounded"
         >
           Book Appointment
         </button>

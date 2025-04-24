@@ -35,12 +35,11 @@ const MyBooking = () => {
   useEffect(() => {
     const stored = JSON.parse(localStorage.getItem("bookings")) || [];
     if (stored.length === 0) {
-      toast.error("No booking found.", { toastId: "no-booking" });
-      navigate("/");
+      toast.info("You have no bookings yet. Book an appointment now!", { toastId: "no-booking-info" });
     } else {
       setBookings(stored);
     }
-  }, [navigate]);
+  }, []);
 
   const handleCancel = (index) => {
     const updated = [...bookings];
@@ -69,6 +68,7 @@ const MyBooking = () => {
     <div className="max-w-5xl mx-auto p-6">
       <ToastContainer />
 
+      {/* Display chart if there are bookings */}
       {bookings.length > 0 && (
         <div className="mb-10 bg-white p-4 shadow rounded-xl">
           <h2 className="text-lg font-semibold text-gray-800 mb-4">Consultation Fees Chart</h2>
@@ -88,11 +88,17 @@ const MyBooking = () => {
         </div>
       )}
 
+      {/* Display message if no bookings */}
+      {bookings.length === 0 && (
+        <div className="text-center text-xl font-semibold mt-10">
+          You have no bookings yet. <br />
+          <span className="text-blue-600">Book an appointment now!</span>
+        </div>
+      )}
+
+      {/* Display bookings if available */}
       {bookings.map((lawyer, i) => (
-        <div
-          key={i}
-          className="bg-white shadow p-4 mb-4 rounded-xl flex justify-between items-center"
-        >
+        <div key={i} className="bg-white shadow p-4 mb-4 rounded-xl flex justify-between items-center">
           <div>
             <p className="font-semibold">{lawyer.name}</p>
             <p className="text-sm text-gray-500">{lawyer.title}</p>
