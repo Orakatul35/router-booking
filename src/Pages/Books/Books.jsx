@@ -1,19 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
+import "react-toastify/dist/ReactToastify.css";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+  Cell,
 } from "recharts";
 
-const ConeBar = (props) => {
-  const { x, y, width, height, fill } = props;
+// Custom Cone Shape Bar
+const ConeBar = ({ x, y, width, height, fill }) => {
+  const centerX = x + width / 2;
+  const baseY = y + height;
+
   const path = `
-    M${x},${y + height}
-    L${x + width / 2},${y}
-    L${x + width},${y + height}
+    M${x},${baseY}
+    Q${centerX},${y + height * 0.8} ${centerX},${y}
+    Q${centerX},${y + height * 0.8} ${x + width},${baseY}
     Z
   `;
+
   return <path d={path} stroke="none" fill={fill} />;
 };
 
@@ -24,7 +35,7 @@ const MyBooking = () => {
   useEffect(() => {
     const stored = JSON.parse(localStorage.getItem("bookings")) || [];
     if (stored.length === 0) {
-      toast.error("No booking found.");
+      toast.error("No booking found.", { toastId: "no-booking" });
       navigate("/");
     } else {
       setBookings(stored);
@@ -36,13 +47,23 @@ const MyBooking = () => {
     updated.splice(index, 1);
     localStorage.setItem("bookings", JSON.stringify(updated));
     setBookings(updated);
-    toast.info("Appointment cancelled.");
+    toast.info("Appointment cancelled.", { toastId: "cancel-toast" });
+
     if (updated.length === 0) {
       setTimeout(() => navigate("/"), 1500);
     }
   };
 
-  const colors = ["#3b82f6", "#f59e0b", "#10b981", "#ef4444", "#ec4899", "#fb923c"];
+  const colors = [
+    "#3b82f6",
+    "#f59e0b",
+    "#10b981",
+    "#ef4444",
+    "#ec4899",
+    "#8b5cf6",
+    "#0ea5e9",
+    "#22c55e",
+  ];
 
   return (
     <div className="max-w-5xl mx-auto p-6">
@@ -50,17 +71,14 @@ const MyBooking = () => {
 
       {bookings.length > 0 && (
         <div className="mb-10 bg-white p-4 shadow rounded-xl">
+          <h2 className="text-lg font-semibold text-gray-800 mb-4">Consultation Fees Chart</h2>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={bookings} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
-              <Bar
-                dataKey="fees"
-                shape={<ConeBar />}
-                label={{ position: "top" }}
-              >
+              <Bar dataKey="fees" shape={<ConeBar />} label={{ position: "top" }}>
                 {bookings.map((_, index) => (
                   <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
                 ))}
@@ -71,7 +89,10 @@ const MyBooking = () => {
       )}
 
       {bookings.map((lawyer, i) => (
-        <div key={i} className="bg-white shadow p-4 mb-4 rounded-xl flex justify-between items-center">
+        <div
+          key={i}
+          className="bg-white shadow p-4 mb-4 rounded-xl flex justify-between items-center"
+        >
           <div>
             <p className="font-semibold">{lawyer.name}</p>
             <p className="text-sm text-gray-500">{lawyer.title}</p>
