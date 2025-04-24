@@ -90,9 +90,10 @@ const MyBooking = () => {
 
       {/* Display message if no bookings */}
       {bookings.length === 0 && (
-        <div className="text-center text-xl font-semibold mt-10">
-          You have no bookings yet. <br />
-          <span className="text-blue-600">Book an appointment now!</span>
+        <div className="text-center text-4xl font-semibold mt-30 mb-80 p-10">
+          You Have Not Booked Any Appointment Yet <br />
+          <span className="text-gray-600 text-xs p-4">Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience</span> <br />
+          <button className="btn btn-primary mt-5">Book An Appoinment</button>
         </div>
       )}
 

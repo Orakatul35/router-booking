@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
 const LawyerProfile = () => {
@@ -43,7 +43,13 @@ const LawyerProfile = () => {
 
   if (!lawyer)
     return (
-      <div className="text-center mt-10 text-xl font-semibold">Loading...</div>
+      // <div className="text-center mt-10 text-xl font-semibold">Loading...</div>
+      <div className='max-w-11/12 mx-auto text-center space-y-6 p-6'>
+      <img className="mx-auto w-2xl" src="https://i.postimg.cc/s2RrMSh6/error.png" alt="" />
+      <h1 className='text-3xl text-red-400 font-bold'>404-Error Page</h1>
+      <p className='text-gray-700 text-base font-semibold'>Opps! Something wrong No Lawyer Found</p>
+      <button className='btn btn-success text-white'>Go to Home</button>
+    </div>
     );
 
   return (

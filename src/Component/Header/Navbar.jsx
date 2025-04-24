@@ -58,7 +58,7 @@ const Navbar = () => {
           </Link>
         </li>
         <li>
-          <Link
+          <Link to="/Contact"
             onClick={() => setActive('Contact Us')}
             className={`cursor-pointer relative pb-1 ${
               active === 'Contact Us' ? 'text-black font-semibold' : ''
