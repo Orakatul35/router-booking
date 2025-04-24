@@ -1,76 +1,87 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import {
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell
+} from "recharts";
+
+const ConeBar = (props) => {
+  const { x, y, width, height, fill } = props;
+  const path = `
+    M${x},${y + height}
+    L${x + width / 2},${y}
+    L${x + width},${y + height}
+    Z
+  `;
+  return <path d={path} stroke="none" fill={fill} />;
+};
 
 const MyBooking = () => {
-  const navigate = useNavigate();
   const [bookings, setBookings] = useState([]);
+  const navigate = useNavigate();
 
-  // Load the bookings from localStorage
   useEffect(() => {
-    const storedBookings = JSON.parse(localStorage.getItem("bookings")) || [];
-    if (storedBookings.length > 0) {
-      setBookings(storedBookings);
+    const stored = JSON.parse(localStorage.getItem("bookings")) || [];
+    if (stored.length === 0) {
+      toast.error("No booking found.");
+      navigate("/");
     } else {
-      toast.error("No booking information found.");
-      navigate("/"); // Redirect to homepage if no bookings
+      setBookings(stored);
     }
   }, [navigate]);
 
   const handleCancel = (index) => {
-    // Get the current bookings from localStorage
-    const storedBookings = JSON.parse(localStorage.getItem("bookings")) || [];
-
-    // Remove the booking at the specified index
-    storedBookings.splice(index, 1);
-
-    // Save the updated bookings array back to localStorage
-    localStorage.setItem("bookings", JSON.stringify(storedBookings));
-
-    // Update the state to reflect the change
-    setBookings(storedBookings);
-
+    const updated = [...bookings];
+    updated.splice(index, 1);
+    localStorage.setItem("bookings", JSON.stringify(updated));
+    setBookings(updated);
     toast.info("Appointment cancelled.");
+    if (updated.length === 0) {
+      setTimeout(() => navigate("/"), 1500);
+    }
   };
 
-  if (bookings.length === 0) {
-    return (
-      <div className="text-center mt-10 text-xl font-semibold text-red-500">
-        No booking information found.
-      </div>
-    );
-  }
+  const colors = ["#3b82f6", "#f59e0b", "#10b981", "#ef4444", "#ec4899", "#fb923c"];
 
   return (
-    <div className="max-w-3xl mx-auto p-6 mt-10 bg-white border shadow-md rounded-2xl">
-      <h1 className="text-2xl font-bold text-center text-green-600 mb-6">
-        Appointments Confirmed
-      </h1>
+    <div className="max-w-5xl mx-auto p-6">
+      <ToastContainer />
 
-      {/* Loop through all bookings */}
-      {bookings.map((lawyer, index) => (
-        <div key={index} className="flex flex-col md:flex-row items-center gap-6 mb-6">
-          <img
-            src={lawyer.image}
-            alt={lawyer.name}
-            className="w-40 h-40 rounded-2xl object-cover border"
-          />
-          <div className="flex-1">
-            <p className="text-xl font-semibold text-gray-800">{lawyer.name}</p>
-            <p className="text-gray-600">ID: {lawyer.id}</p>
-            <p className="text-gray-500 text-sm mt-1">Title: {lawyer.title}</p>
-            <p className="text-gray-500 text-sm">License: {lawyer.license.number}</p>
-            <p className="text-gray-700 mt-2">
-              <strong>Consultation Fees:</strong> Taka {lawyer.fees}
-            </p>
+      {bookings.length > 0 && (
+        <div className="mb-10 bg-white p-4 shadow rounded-xl">
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={bookings} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Bar
+                dataKey="fees"
+                shape={<ConeBar />}
+                label={{ position: "top" }}
+              >
+                {bookings.map((_, index) => (
+                  <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+
+      {bookings.map((lawyer, i) => (
+        <div key={i} className="bg-white shadow p-4 mb-4 rounded-xl flex justify-between items-center">
+          <div>
+            <p className="font-semibold">{lawyer.name}</p>
+            <p className="text-sm text-gray-500">{lawyer.title}</p>
+            <p className="text-sm text-gray-700">Fee: {lawyer.fees} Taka</p>
           </div>
-
-          {/* Cancel button for each appointment */}
           <button
-            onClick={() => handleCancel(index)}
-            className="mt-6 w-full bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-md transition duration-200"
+            onClick={() => handleCancel(i)}
+            className="px-4 py-2 border border-red-500 text-red-500 rounded hover:bg-red-50"
           >
-            Cancel Appointment
+            Cancel
           </button>
         </div>
       ))}

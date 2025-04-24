@@ -13,24 +13,38 @@ const LawyerProfile = () => {
       .then((data) => {
         const found = data.find((item) => item.id === id);
         setLawyer(found);
+      })
+      .catch((error) => {
+        console.error("Error fetching lawyer data:", error);
+        toast.error("Failed to load lawyer data.");
       });
   }, [id]);
 
-  const handleBooking = () => {
-    toast.success("Appointment booked successfully!");
-  
-    // Retrieve existing bookings from localStorage (if any)
-    const existingBookings = JSON.parse(localStorage.getItem("bookings")) || [];
-  
-    // Add the new booking to the array
-    existingBookings.push(lawyer);
-  
-    // Save the updated array of bookings back to localStorage
-    localStorage.setItem("bookings", JSON.stringify(existingBookings));
-  
-    navigate("/myBooking");
+  const handleBooking = (lawyer) => {
+    if (!lawyer) return;
+
+    const current = JSON.parse(localStorage.getItem("bookings")) || [];
+    const alreadyBooked = current.some((b) => b.name === lawyer.name);
+
+    if (alreadyBooked) {
+      toast.warn("Already booked!", { toastId: "already-booked" });
+      return;
+    }
+
+    localStorage.setItem("bookings", JSON.stringify([...current, lawyer]));
+
+    const toastId = "booking-success-toast"; // Unique toast ID for success notification
+    toast.success("Appointment booked successfully!", {
+      toastId,
+      onClose: () => {
+        // Delay the navigation slightly after the toast closes
+        setTimeout(() => {
+          navigate("/myBooking");
+        }, 500); 
+      },
+    });
   };
-  
+
   if (!lawyer)
     return (
       <div className="text-center mt-10 text-xl font-semibold">Loading...</div>
@@ -101,8 +115,8 @@ const LawyerProfile = () => {
           ⚠️ Due to high patient volume, we are currently accepting appointments for today only.
           We appreciate your understanding and cooperation.
         </div>
-        <button 
-          onClick={handleBooking}
+        <button
+          onClick={() => handleBooking(lawyer)} // Pass the lawyer object
           className="mt-4 bg-blue-600 text-white px-4 py-2 rounded"
         >
           Book Appointment
