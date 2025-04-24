@@ -5,7 +5,7 @@ const Blogs = () => {
   const [blogs, setBlogs] = useState([]);
 
   useEffect(() => {
-    fetch('blog.json')
+    fetch('Blog.json')
       .then(res => res.json())
       .then(data => setBlogs(data));
   }, []);
