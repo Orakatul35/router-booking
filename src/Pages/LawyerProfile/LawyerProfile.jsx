@@ -25,36 +25,48 @@ const LawyerProfile = () => {
 
     const currentBookings = JSON.parse(localStorage.getItem("bookings")) || [];
 
-    // Check if already booked
     const alreadyBooked = currentBookings.some((b) => b.name === lawyer.name);
 
     if (alreadyBooked) {
       toast.error(`You've already booked an appointment with ${lawyer.name} today.`);
       return;
     }
+
     const updatedBookings = [...currentBookings, lawyer];
     localStorage.setItem("bookings", JSON.stringify(updatedBookings));
-    toast.success(`Appointment booked with ${lawyer.name} successfully!`);
 
-    setTimeout(() => {
-      navigate("/myBooking");
-    }, 200); 
+    toast.success(`Appointment booked with ${lawyer.name} successfully!`, {
+      autoClose: 1500,
+      onClose: () => {
+        setTimeout(() => {
+          navigate("/myBooking");
+        }, 100);
+      },
+    });
   };
 
-  if (!lawyer)
+  if (!lawyer) {
     return (
-      // <div className="text-center mt-10 text-xl font-semibold">Loading...</div>
-      <div className='max-w-11/12 mx-auto text-center space-y-6 p-6'>
-      <img className="mx-auto w-2xl" src="https://i.postimg.cc/s2RrMSh6/error.png" alt="" />
-      <h1 className='text-3xl text-red-400 font-bold'>404-Error Page</h1>
-      <p className='text-gray-700 text-base font-semibold'>Opps! Something wrong No Lawyer Found</p>
-      <button className='btn btn-success text-white'>Go to Home</button>
-    </div>
+      <div className="max-w-11/12 mx-auto text-center space-y-6 p-6">
+        <img
+          className="mx-auto w-2xl"
+          src="https://i.postimg.cc/s2RrMSh6/error.png"
+          alt="Error"
+        />
+        <h1 className="text-3xl text-red-400 font-bold">404-Error Page</h1>
+        <p className="text-gray-700 text-base font-semibold">
+          Opps! Something went wrong. No Lawyer Found
+        </p>
+        <Link to="/">
+          <button className="btn btn-success text-white">Go to Home</button>
+        </Link>
+      </div>
     );
+  }
 
   return (
     <div className="py-12 px-6 md:px-10 max-w-5xl mx-auto">
-      {/* Profile Intro Section */}
+      {/* Profile Intro */}
       <div className="bg-gray-100 rounded-2xl p-6 text-center shadow-sm border my-4">
         <h1 className="text-2xl font-semibold text-gray-800 mb-2">
           Lawyer’s Profile Details
@@ -66,7 +78,7 @@ const LawyerProfile = () => {
         </p>
       </div>
 
-      {/* Main Profile Card */}
+      {/* Profile Card */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-10 p-8 bg-white rounded-2xl shadow-lg border border-gray-200">
         <img
           src={lawyer.image}
@@ -86,7 +98,7 @@ const LawyerProfile = () => {
             License No: {lawyer.license.number}
           </p>
 
-          {/* Availability Days */}
+          {/* Availability */}
           <div className="flex flex-wrap items-center gap-2 mt-2">
             <span className="text-gray-600 text-sm font-medium">
               Availability:
@@ -108,7 +120,7 @@ const LawyerProfile = () => {
         </div>
       </div>
 
-      {/* Appointment Section */}
+      {/* Booking Section */}
       <div className="bg-white shadow-md border border-gray-200 rounded-2xl p-6 space-y-4 my-4">
         <h3 className="text-lg font-semibold text-gray-800">
           Book an Appointment
@@ -120,7 +132,7 @@ const LawyerProfile = () => {
           </span>
         </div>
         <div className="text-sm bg-orange-50 text-orange-700 border border-orange-200 px-4 py-2 rounded-md">
-          ⚠️ Due to high patient volume, we are currently accepting appointments
+          ⚠️ Due to high client volume, we are currently accepting appointments
           for today only. We appreciate your understanding and cooperation.
         </div>
         <button

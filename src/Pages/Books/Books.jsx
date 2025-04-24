@@ -13,7 +13,7 @@ import {
   Cell,
 } from "recharts";
 
-// Custom Cone Shape Bar
+// Custom bar shape
 const ConeBar = ({ x, y, width, height, fill }) => {
   const centerX = x + width / 2;
   const baseY = y + height;
@@ -35,7 +35,9 @@ const MyBooking = () => {
   useEffect(() => {
     const stored = JSON.parse(localStorage.getItem("bookings")) || [];
     if (stored.length === 0) {
-      toast.info("You have no bookings yet. Book an appointment now!", { toastId: "no-booking-info" });
+      toast.info("You have no bookings yet. Book an appointment now!", {
+        toastId: "no-booking-info",
+      });
     } else {
       setBookings(stored);
     }
@@ -65,22 +67,27 @@ const MyBooking = () => {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto p-6">
+    <div className="max-w-3xl mx-auto p-6 text-center">
       <ToastContainer />
 
-      {/* Display chart if there are bookings */}
       {bookings.length > 0 && (
-        <div className="mb-10 bg-white p-4 shadow rounded-xl">
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">Consultation Fees Chart</h2>
+        <div className="bg-white p-4 shadow-md rounded-xl mb-10">
+          <h2 className="text-lg font-semibold text-left mb-4">Consultation Fees Chart</h2>
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={bookings} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+            <BarChart
+              data={bookings}
+              margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+            >
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
               <Bar dataKey="fees" shape={<ConeBar />} label={{ position: "top" }}>
                 {bookings.map((_, index) => (
-                  <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={colors[index % colors.length]}
+                  />
                 ))}
               </Bar>
             </BarChart>
@@ -88,28 +95,46 @@ const MyBooking = () => {
         </div>
       )}
 
-      {/* Display message if no bookings */}
+      {/* No bookings message */}
       {bookings.length === 0 && (
-        <div className="text-center text-4xl font-semibold mt-30 mb-80 p-10">
-          You Have Not Booked Any Appointment Yet <br />
-          <span className="text-gray-600 text-xs p-4">Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience</span> <br />
-          <button className="btn btn-primary mt-5">Book An Appoinment</button>
+        <div className="text-center text-xl mt-10">
+          <p>You have not booked any appointment yet.</p>
+          <button
+            className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full"
+            onClick={() => navigate("/")}
+          >
+            Book an Appointment
+          </button>
         </div>
       )}
 
-      {/* Display bookings if available */}
+<h1 className="text-3xl font-bold mb-2">My Today Appointments</h1>
+      <p className="text-sm text-gray-500 mb-8">
+        Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience
+      </p>
+      {/* Booking Cards */}
       {bookings.map((lawyer, i) => (
-        <div key={i} className="bg-white shadow p-4 mb-4 rounded-xl flex justify-between items-center">
-          <div>
-            <p className="font-semibold">{lawyer.name}</p>
-            <p className="text-sm text-gray-500">{lawyer.title}</p>
-            <p className="text-sm text-gray-700">Fee: {lawyer.fees} Taka</p>
+        <div
+          key={i}
+          className="bg-white p-6 shadow-md rounded-2xl mb-6 flex flex-col items-center"
+        >
+          <div className="w-full flex justify-between items-start mb-4">
+            <div className="text-left">
+              <p className="font-semibold text-lg">{lawyer.name}</p>
+              <p className="text-sm text-gray-500">{lawyer.title}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-sm font-medium text-gray-600">
+                Appointment Fee: {lawyer.fees} Taka
+              </p>
+            </div>
           </div>
+
           <button
             onClick={() => handleCancel(i)}
-            className="px-4 py-2 border border-red-500 text-red-500 rounded hover:bg-red-50"
+            className="w-full py-2 bg-red-400 hover:bg-red-500 text-white font-medium rounded-full transition-all"
           >
-            Cancel
+            Cancel Appointment
           </button>
         </div>
       ))}
