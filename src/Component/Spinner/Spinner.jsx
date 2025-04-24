@@ -1,11 +1,11 @@
 import React from 'react';
 
 const Spinner = () => {
-    return (
-        <div>
-            <span className="loading loading-bars loading-xl"></span>
-        </div>
-    );
+  return (
+    <div className="flex justify-center items-center h-full">
+      <span className="loading loading-bars loading-xl"></span>
+    </div>
+  );
 };
 
 export default Spinner;
