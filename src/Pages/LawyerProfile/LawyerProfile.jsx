@@ -66,8 +66,7 @@ const LawyerProfile = () => {
 
   return (
     <div className="py-12 px-6 md:px-10 max-w-5xl mx-auto">
-      {/* Profile Intro */}
-      <div className="bg-gray-100 rounded-2xl p-6 text-center shadow-sm border my-4">
+      <div className="bg-gray-100 rounded-2xl p-6 text-center shadow-sm border-gray-300 my-4">
         <h1 className="text-2xl font-semibold text-gray-800 mb-2">
           Lawyer’s Profile Details
         </h1>
@@ -135,12 +134,14 @@ const LawyerProfile = () => {
           ⚠️ Due to high client volume, we are currently accepting appointments
           for today only. We appreciate your understanding and cooperation.
         </div>
+        <div className="flex justify-center">
         <button
           onClick={() => handleBooking(lawyer)}
-          className="mt-4 bg-blue-600 hover:bg-blue-700 transition text-white px-4 py-2 rounded"
+          className="mt-4 bg-blue-600 hover:bg-blue-700 transition text-white px-40 py-2 rounded-2xl"
         >
           Book Appointment
         </button>
+        </div>
       </div>
     </div>
   );
